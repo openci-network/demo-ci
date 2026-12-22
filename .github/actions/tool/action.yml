@@ -1,0 +1,14 @@
+name: tool
+runs:
+  using: composite
+  steps:
+    - id: v
+      shell: bash
+      run: echo "tag=v1.2" >> "$GITHUB_OUTPUT"
+    - if: startsWith(steps.v.outputs.tag, 'v')
+      shell: bash
+      run: |
+        mkdir -p "$HOME/.local/bin"
+        printf '#!/bin/sh\necho demo-tool ran\n' > "$HOME/.local/bin/demo-tool"
+        chmod +x "$HOME/.local/bin/demo-tool"
+        echo "$HOME/.local/bin" >> "$GITHUB_PATH"
