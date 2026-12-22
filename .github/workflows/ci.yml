@@ -6,4 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: extractions/setup-just@v3
-      - run: just --version
+      - name: test
+        run: |
+          just --version
+          go test ./...
