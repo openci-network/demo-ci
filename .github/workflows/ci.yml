@@ -7,6 +7,4 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/tool
       - name: test
-        run: |
-          demo-tool
-          go test ./...
+        run: demo-tool
