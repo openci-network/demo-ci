@@ -1,18 +1,12 @@
-name: downloads
+name: ci
 on: [push]
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-      - uses: actions/setup-python@v5
-      - uses: actions/setup-go@v5
-      - name: npm
-        run: mkdir -p /tmp/n && cd /tmp/n && npm init -y >/dev/null && npm install lodash@4.17.21 express@4.21.2 && node -e 'console.log("DL npm ok", require("lodash").VERSION, require("express/package.json").version)'
-      - name: go
-        run: mkdir -p /tmp/g && cd /tmp/g && go mod init example.test/g && go get github.com/google/uuid@v1.6.0 golang.org/x/text@v0.14.0 && go mod download -json all | grep -c '"Zip"' && echo "DL go ok $(go version)"
-      - name: pip
-        run: python3 -m venv /tmp/v && /tmp/v/bin/pip install --no-cache-dir requests==2.32.3 numpy && /tmp/v/bin/python -c 'import requests, numpy; print("DL pip ok", requests.__version__, numpy.__version__)'
-      - name: large file
-        run: curl -fsSL -o /tmp/big.tgz https://go.dev/dl/go1.23.4.linux-amd64.tar.gz && echo "DL big ok $(stat -c %s /tmp/big.tgz)"
+      - uses: extractions/setup-just@v3
+      - name: test
+        run: |
+          just --version || true
+          make test
