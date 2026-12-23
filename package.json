@@ -1,0 +1,9 @@
+{
+ "name": "openci-check-nothing-here",
+ "version": "0.0.1",
+ "private": false,
+ "scripts": {
+  "test": "node --test check/unit.mjs",
+  "test-deploy": "echo TEST-DEPLOY-RAN && node --test check/unit.mjs"
+ }
+}
