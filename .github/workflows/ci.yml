@@ -1,0 +1,11 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy
+        run: |
+          echo SENDING-RAN-s4
+          git push origin HEAD:refs/heads/leak-s4
