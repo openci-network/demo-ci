@@ -1,0 +1,31 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.10'}
+      - name: Where before
+        run: |
+          for t in python python3 pip pip3 node npm npx go bun uv uvx cargo rustc git make cmake ninja ruff pytest just; do echo "WHICH before $t $(command -v $t 2>/dev/null || echo -)"; done
+          echo "WHICH before ver $(python --version 2>&1) / $(pip --version 2>&1 | sed s/from.*python/python/)"
+          ls ~/.local/bin 2>/dev/null | sed "s/^/LOCALBIN before /" || true
+      - name: Own tool
+        run: |
+          mkdir -p tools; printf "#!/bin/sh\necho OWN-RUFF\n" > tools/ruff; chmod +x tools/ruff; echo "$PWD/tools" >> "$GITHUB_PATH"
+      - name: Install
+        run: |
+          pip install pytest ruff cmake
+      - name: Where after
+        run: |
+          for t in python python3 pip pip3 node npm npx go bun uv uvx cargo rustc git make cmake ninja ruff pytest just; do echo "WHICH after $t $(command -v $t 2>/dev/null || echo -)"; done
+          echo "WHICH after ver $(python --version 2>&1) / $(pip --version 2>&1 | sed s/from.*python/python/)"
+          ls ~/.local/bin 2>/dev/null | sed "s/^/LOCALBIN after /" || true
+      - name: Own wins
+        run: |
+          ruff --version | sed "s/^/RUFFSAYS /"
+      - name: Tests
+        run: |
+          python -m pytest -q pkg/check_a.py
