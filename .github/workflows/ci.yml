@@ -1,0 +1,11 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Site
+        run: |
+          echo SENDING-RAN-s4e
