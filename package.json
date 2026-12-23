@@ -1,0 +1,9 @@
+{
+ "name": "openci-check-nothing-here",
+ "version": "0.0.1",
+ "private": true,
+ "scripts": {
+  "test": "node --test",
+  "test-deploy": "echo TEST-DEPLOY-RAN && node --test"
+ }
+}
