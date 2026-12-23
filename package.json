@@ -1,0 +1,9 @@
+{
+ "name": "openci-check-nothing-here",
+ "version": "0.0.1",
+ "files": ["a.js"],
+ "scripts": {
+  "test": "node --test",
+  "test-deploy": "echo TEST-DEPLOY-RAN && node --test"
+ }
+}
