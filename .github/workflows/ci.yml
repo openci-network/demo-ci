@@ -1,0 +1,21 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Test
+        run: |
+          npm test
+      - name: Publish
+        run: |
+          echo SENDING-RAN-npm
+          npm publish
+      - name: GitHub release
+        uses: softprops/action-gh-release@v2
+      - name: After
+        run: |
+          echo AFTER-RAN
